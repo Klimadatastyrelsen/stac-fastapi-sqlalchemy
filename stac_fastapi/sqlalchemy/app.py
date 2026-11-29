@@ -105,6 +105,7 @@ if settings.oidc_enabled:
         introspection_url=settings.oidc_introspection_url,
         introspection_client_id=settings.oidc_introspection_client_id,
         introspection_client_secret=settings.oidc_introspection_client_secret,
+        introspection_webservice=settings.oidc_introspection_webservice,
     ).install(app)
 
 

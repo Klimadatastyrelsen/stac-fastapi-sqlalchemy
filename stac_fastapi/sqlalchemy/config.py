@@ -21,6 +21,7 @@ class SqlalchemySettings(ApiSettings):
         oidc_introspection_url: RFC 7662 endpoint resolving opaque API keys.
         oidc_introspection_client_id: this API's OAuth client at the issuer.
         oidc_introspection_client_secret: secret the introspection call authenticates with.
+        oidc_introspection_webservice: this API's gateway path; a key reaching it needs no `aud`.
     """
 
     postgres_user: str
@@ -37,6 +38,7 @@ class SqlalchemySettings(ApiSettings):
     oidc_introspection_url: str = ""
     oidc_introspection_client_id: str = ""
     oidc_introspection_client_secret: str = ""
+    oidc_introspection_webservice: str = ""
 
     connect_args={"options": "-c statement_timeout=10000"}
 
