@@ -13,6 +13,7 @@ import sqlalchemy as sa
 import stac_pydantic
 #from fastapi import HTTPException
 #from fastapi.responses import JSONResponse
+from fastapi.encoders import jsonable_encoder
 from fastapi.exceptions import RequestValidationError
 from stac_fastapi.api.models import GeoJSONResponse
 from pydantic import ValidationError
@@ -328,7 +329,7 @@ class CoreCrudClient(PaginationTokenClient, BaseCoreClient):
         if crs is None:
             crs = crs_ext.storageCrs
         if crs in crs_ext.crs:  # If the CRS is valid
-            return GeoJSONResponse(resp, headers={"Content-Crs": crs})
+            return GeoJSONResponse(jsonable_encoder(resp), headers={"Content-Crs": crs})
         else:
             return resp
 
