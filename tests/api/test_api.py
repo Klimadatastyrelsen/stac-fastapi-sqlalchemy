@@ -2,7 +2,7 @@
 from urllib.parse import quote_plus
 
 import pytest
-import orjson
+import json
 
 from ..conftest import MockStarletteRequest
 from stac_fastapi.sqlalchemy.extensions.filter import BaseQueryables, SkraafotosProperties, QueryableTypes
@@ -201,7 +201,7 @@ def test_app_query_extension_gt(load_test_data, app_client, postgres_transaction
     resp_json = resp.json()
     assert len(resp_json["features"]) == 0
 
-    params["query"] = quote_plus(orjson.dumps(params["query"]))
+    params["query"] = quote_plus(json.dumps(params["query"]))
     resp = app_client.get("/search", params=params)
     assert resp.status_code == 200
     resp_json = resp.json()
@@ -498,7 +498,7 @@ def test_search_point_intersects(load_test_data, app_client):
     # assert len(resp_json["features"]) == 1
     assert len(resp_json["features"]) == 10
 
-    params["intersects"] = orjson.dumps(params["intersects"]).decode("utf-8")
+    params["intersects"] = json.dumps(params["intersects"])
     resp = app_client.get("/search", params=params)
     assert resp.status_code == 200
     resp_json = resp.json()
@@ -601,7 +601,7 @@ def test_search_line_string_intersects(
     assert len(resp_json["features"]) == 10
 
     get_params = {
-        "intersects": orjson.dumps(params["intersects"]).decode("utf-8"),
+        "intersects": json.dumps(params["intersects"]),
         "collections": [item["collection"]],
     }
 
