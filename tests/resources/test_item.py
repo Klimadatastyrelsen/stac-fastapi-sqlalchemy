@@ -1,5 +1,4 @@
 import json
-import orjson
 import os
 import time
 # import uuid
@@ -1103,7 +1102,7 @@ def test_search_intersects_and_bbox(load_test_data, app_client):
     )
 
     get_params = {
-        "intersects": orjson.dumps(params["intersects"]).decode("utf-8"),
+        "intersects": json.dumps(params["intersects"]),
         "collections": item["collection"],
         "bbox": "8.4570, 56.24298, 8.5570, 56.34298",
     }

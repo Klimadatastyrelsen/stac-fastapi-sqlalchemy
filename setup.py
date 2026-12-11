@@ -20,7 +20,6 @@ install_requires = [
     "alembic",
     "fastapi-utils",
     "pygeofilter==0.2.*",
-    "orjson",
 ]
 
 extra_reqs = {
